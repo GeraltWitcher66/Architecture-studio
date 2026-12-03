@@ -1,0 +1,259 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Every colour, font, radius, shadow and motion value the site
+  uses is declared here and documented live at /styleguide.
+  The site is Persian and right-to-left: the type scale uses Vazirmatn, letter
+  spacing stays near zero (Persian is a connected script) and lines are set
+  looser than a Latin site would be.
+  Everything rounded is a squircle (see the base layer), so radii run a step
+  larger than a plain border-radius would. True circles opt out with .round.
+*/
+@theme {
+  --font-sans: 'Vazirmatn', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Vazirmatn', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-mist: #f4f4f2;
+  --color-line: #e4e4e2;
+  --color-line-strong: #cbcbc8;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #262626;
+  --color-muted: #5c5c5a;
+  --color-ash: #8c8c8a;
+  --color-night: #050505;
+  --color-night-2: #141414;
+  --color-night-line: rgb(255 255 255 / 0.14);
+  --color-night-muted: #a7a7a5;
+  --color-concrete: #6b6b69;
+  --color-signal: #ffe500;
+  --color-flare: #ff5a1f;
+  --color-success: #17703a;
+  --color-danger: #b42318;
+
+  --text-2xs: 0.6875rem;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -28px rgb(0 0 0 / 0.35);
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 28px 60px -24px rgb(0 0 0 / 0.65);
+  --shadow-float: 0 2px 8px rgb(0 0 0 / 0.1), 0 40px 80px -30px rgb(0 0 0 / 0.5);
+  --shadow-focus: 0 0 0 3px rgb(10 10 10 / 0.18);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+  --duration-count: 1400ms;
+  --duration-marquee: 42s;
+
+  --animate-marquee: marquee var(--duration-marquee) linear infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-draw: draw 1.6s var(--ease-out-soft) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rtl {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-paper);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.8;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-signal);
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  img {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Display type: heavy Vazirmatn, tight leading kept readable for Persian. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* Numbers set very large (95%, 70%, 420 m²). */
+@utility font-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The tracked label used inside { brackets } and on meta rows. */
+@utility label-track {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.6;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 64px;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* An underline that grows from the inline start on hover, used by text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible,
+  &[data-force='hover'] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Frosted dark panel (project and testimonial cards over photos). */
+@utility glass {
+  background: linear-gradient(160deg, rgb(58 58 58 / 0.72), rgb(14 14 14 / 0.82));
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: var(--shadow-glass);
+  color: #fff;
+}
+
+/* Silver gradient fill for giant type on black. */
+@utility text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 38%, #6d6d6d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Right-to-left adjustments: the underline grows from the right and the
+   typology band travels the other way. */
+.link-underline:dir(rtl) {
+  background-position: 100% 100%;
+}
+
+[dir='rtl'] .animate-marquee {
+  animation-name: marquee-rtl;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-mist) 0%, #fff 50%, var(--color-mist) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+.photo-grade {
+  filter: grayscale(1) contrast(1.05);
+}
