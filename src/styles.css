@@ -80,6 +80,13 @@
   }
 }
 
+/* The typology band travels the other way in a right-to-left page. Declared
+   outside @theme so it is emitted even when no token references it. */
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
 @layer base {
   *,
   *::before,
